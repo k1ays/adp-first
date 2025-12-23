@@ -1,20 +1,41 @@
 package main
 
 import (
+	"adp/Employee"
+	"adp/Gym"
+	"adp/Wallet"
+	"adp/hotel"
 	"fmt"
+	"os"
 )
 
 // TIP <p>To run your code, right-click the code and select <b>Run</b>.</p> <p>Alternatively, click
 // the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select the <b>Run</b> menu item from here.</p>
 func main() {
-	//TIP <p>Press <shortcut actionId="ShowIntentionActions"/> when your caret is at the underlined text
-	// to see how GoLand suggests fixing the warning.</p><p>Alternatively, if available, click the lightbulb to view possible fixes.</p>
-	s := "gopher"
-	fmt.Printf("Hello and welcome, %s!\n", s)
+	for {
+		fmt.Println("1) Hotel room reserv system")
+		fmt.Println("2) Employee salary system")
+		fmt.Println("3) Gym system")
+		fmt.Println("4) Wallet transaction system")
+		fmt.Println("5) Exit")
 
-	for i := 1; i <= 5; i++ {
-		//TIP <p>To start your debugging session, right-click your code in the editor and select the Debug option.</p> <p>We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-		// for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.</p>
-		fmt.Println("i =", 100/i)
+		var choice int
+		fmt.Scan(&choice)
+
+		switch choice {
+		case 1:
+			Hotel.Run()
+		case 2:
+			Employee.Run()
+		case 3:
+			Gym.Run()
+		case 4:
+			Wallet.Run()
+		case 5:
+			fmt.Println("exittin from system")
+			os.Exit(0)
+		default:
+			fmt.Println("Invalid choice")
+		}
 	}
 }
